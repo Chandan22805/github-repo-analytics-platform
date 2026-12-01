@@ -7,12 +7,13 @@ logger = logging.getLogger(__name__)
 @dataclass(slots=True)
 class ETLBatch:
     repo_snapshots: list
-    language_snapshots: list
+    language_snapshots_raw: list
     companies_to_insert: dict
     repos_to_insert: dict
     languages: set
     changed_repo_ids: set
     last_run: dict
+    language_snapshots:list
 
 def transform(repos, companies, today) -> ETLBatch:
     repo_snapshots = []
@@ -76,7 +77,8 @@ def transform(repos, companies, today) -> ETLBatch:
         repos_to_insert = repos_to_insert,
         languages = languages,
         changed_repo_ids = changed_repo_ids,
-        last_run = last_run
+        last_run = last_run,
+        language_snapshots = []
     )
 
 def carry_forward(batch, latest_repo_metrics, latest_language_metrics, today):
