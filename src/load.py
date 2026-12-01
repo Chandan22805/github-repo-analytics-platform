@@ -27,9 +27,6 @@ def load(conn, batch, extra_repo_snapshots, extra_language_snapshots):
     repo_snapshots = batch.repo_snapshots + extra_repo_snapshots
     language_snapshots = batch.language_snapshots + extra_language_snapshots 
     
-    logger.info(f"Updating last run")
-    update_last_run(conn,batch.last_run)
-
     logger.info(f"Total companies to insert: {len(batch.companies_to_insert)}")
     bulk_insert_companies(conn, batch.companies_to_insert)
     
@@ -44,3 +41,6 @@ def load(conn, batch, extra_repo_snapshots, extra_language_snapshots):
     
     logger.info(f"Total language snapshots to insert: {len(language_snapshots)}")
     bulk_insert_language_snapshots(conn, language_snapshots)
+    
+    logger.info("Updating last run")
+    update_last_run(conn,batch.last_run)
