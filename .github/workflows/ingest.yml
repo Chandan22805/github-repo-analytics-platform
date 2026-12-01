@@ -2,8 +2,8 @@ name: Daily GitHub Data Ingestion
 
 on:
   schedule:
-    - cron: "0 2 * * *"   # Runs every day at 02:00 UTC i.e. 07:30 IST
-  workflow_dispatch:      # Allows manual run from GitHub UI
+    - cron: "0 2 * * *" # Runs every day at 02:00 UTC i.e. 07:30 IST
+  workflow_dispatch: # Allows manual run from GitHub UI
 
 jobs:
   run-ingestion:
@@ -30,4 +30,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_BUCKET_NAME: ${{ secrets.AWS_BUCKET_NAME }}
         run: |
-          python src/ingest.py
+          python src/main.py
